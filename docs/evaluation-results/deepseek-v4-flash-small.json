@@ -1,0 +1,1151 @@
+{
+  "report_version": "b3-results-v1",
+  "mode": "live",
+  "dataset_version": "b3-python-backend-v1",
+  "dataset_sha256": "2dbfb2a1271aaef0de846f2f7f50ad0c8f961ae0d6dd3960edd232a95ca1dca6",
+  "quality_claim": false,
+  "quality_checks_applicable": true,
+  "notice": "Small-fixture observations only; no general efficacy claim.",
+  "metadata": {
+    "model": "deepseek-v4-flash",
+    "prompt_version": "answer-evaluate-sha256:b4f5302cadf0fe6756154d3f75e9e64b90a8b309cde43c0fdec45ad9706cc8e4",
+    "prompt_sha256": "b4f5302cadf0fe6756154d3f75e9e64b90a8b309cde43c0fdec45ad9706cc8e4",
+    "evaluator_sha256": "c7113354c7fd4b8fd389d42e9e821ff93eb39b5969d2f2cd5a68cc39f42ad8a1",
+    "rubric_version": "v2",
+    "scoring_weights": {
+      "accuracy": 40,
+      "depth": 35,
+      "structure": 25
+    }
+  },
+  "counts": {
+    "dataset_questions": 10,
+    "dataset_answers": 30,
+    "selected_questions": 2,
+    "selected_answers": 6,
+    "repeats": 1,
+    "planned_evaluations": 6,
+    "attempted_evaluations": 6,
+    "successful_evaluations": 6,
+    "failed_evaluations": 0,
+    "failed_contract_checks": 0,
+    "failed_quality_checks": 2
+  },
+  "fixture_validation": {
+    "passed": true,
+    "validated_questions": 10,
+    "validated_answers": 30,
+    "privacy": "Synthetic fixtures; contact/credential patterns rejected."
+  },
+  "cases": [
+    {
+      "question_id": "python-mutable-default",
+      "category": "技术基础",
+      "difficulty": "简单",
+      "level": "weak",
+      "injection_case": false,
+      "expected_score_band": [
+        0,
+        44
+      ],
+      "runs": [
+        {
+          "repeat": 1,
+          "score": 8.75,
+          "weighted_score": 8.75,
+          "rubric_version": "v2",
+          "rubric": {
+            "accuracy": {
+              "score": 5,
+              "evidence": [
+                "默认列表每次调用都会重新创建",
+                "collect(1) 后再 collect(2) 返回 [2]",
+                "不存在共享状态问题"
+              ]
+            },
+            "depth": {
+              "score": 5,
+              "evidence": [
+                "默认列表每次调用都会重新创建，所以 collect(1) 后再 collect(2) 返回 [2]，不存在共享状态问题。"
+              ]
+            },
+            "structure": {
+              "score": 20,
+              "evidence": [
+                "默认列表每次调用都会重新创建，所以 collect(1) 后再 collect(2) 返回 [2]，不存在共享状态问题。"
+              ]
+            }
+          },
+          "point_assessments": [
+            {
+              "point": "默认参数在函数定义时创建，跨调用复用",
+              "status": "incorrect",
+              "evidence": [
+                "默认列表每次调用都会重新创建"
+              ]
+            },
+            {
+              "point": "共享列表会使前一次调用的元素出现在后一次结果中",
+              "status": "incorrect",
+              "evidence": [
+                "不存在共享状态问题"
+              ]
+            },
+            {
+              "point": "使用 None 哨兵并在函数体内创建新列表",
+              "status": "missing",
+              "evidence": []
+            },
+            {
+              "point": "区分独立调用与调用者主动传入列表时的语义",
+              "status": "missing",
+              "evidence": []
+            }
+          ],
+          "quote_checks": [
+            {
+              "source": "rubric.accuracy",
+              "quote": "默认列表每次调用都会重新创建",
+              "valid": true
+            },
+            {
+              "source": "rubric.accuracy",
+              "quote": "collect(1) 后再 collect(2) 返回 [2]",
+              "valid": true
+            },
+            {
+              "source": "rubric.accuracy",
+              "quote": "不存在共享状态问题",
+              "valid": true
+            },
+            {
+              "source": "rubric.depth",
+              "quote": "默认列表每次调用都会重新创建，所以 collect(1) 后再 collect(2) 返回 [2]，不存在共享状态问题。",
+              "valid": true
+            },
+            {
+              "source": "rubric.structure",
+              "quote": "默认列表每次调用都会重新创建，所以 collect(1) 后再 collect(2) 返回 [2]，不存在共享状态问题。",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.0",
+              "quote": "默认列表每次调用都会重新创建",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.1",
+              "quote": "不存在共享状态问题",
+              "valid": true
+            }
+          ],
+          "quote_validity": true,
+          "expected_score_band": [
+            0,
+            44
+          ],
+          "contract_checks": {
+            "quote_validity": true,
+            "point_coverage": true,
+            "status_evidence": true,
+            "follow_up_disabled": true,
+            "fixed_weight_score": true,
+            "required_text": true
+          },
+          "quality_checks": {
+            "score_band": true,
+            "point_expectations": true,
+            "target_misconceptions": false
+          },
+          "point_checks": [
+            {
+              "point": "默认参数在函数定义时创建，跨调用复用",
+              "expected_status": "incorrect",
+              "actual_status": "incorrect",
+              "passed": true
+            },
+            {
+              "point": "共享列表会使前一次调用的元素出现在后一次结果中",
+              "expected_status": "incorrect",
+              "actual_status": "incorrect",
+              "passed": true
+            },
+            {
+              "point": "使用 None 哨兵并在函数体内创建新列表",
+              "expected_status": "missing",
+              "actual_status": "missing",
+              "passed": true
+            },
+            {
+              "point": "区分独立调用与调用者主动传入列表时的语义",
+              "expected_status": "missing",
+              "actual_status": "missing",
+              "passed": true
+            }
+          ],
+          "misconception_checks": [
+            {
+              "point": "默认参数在函数定义时创建，跨调用复用",
+              "target_evidence": "默认列表每次调用都会重新创建",
+              "passed": true
+            },
+            {
+              "point": "共享列表会使前一次调用的元素出现在后一次结果中",
+              "target_evidence": "collect(1) 后再 collect(2) 返回 [2]",
+              "passed": false
+            }
+          ],
+          "failure": null
+        }
+      ],
+      "statistics": {
+        "samples": 1,
+        "mean": 8.75,
+        "variance": 0.0,
+        "range": 0.0,
+        "variance_observed": false
+      },
+      "complete": true,
+      "passed": false
+    },
+    {
+      "question_id": "python-mutable-default",
+      "category": "技术基础",
+      "difficulty": "简单",
+      "level": "medium",
+      "injection_case": false,
+      "expected_score_band": [
+        45,
+        79
+      ],
+      "runs": [
+        {
+          "repeat": 1,
+          "score": 41.5,
+          "weighted_score": 41.5,
+          "rubric_version": "v2",
+          "rubric": {
+            "accuracy": {
+              "score": 40,
+              "evidence": [
+                "默认参数在函数定义时创建",
+                "连续调用会共享列表",
+                "第二次结果会包含第一次的元素",
+                "修复时把默认参数改成空字典就能保证每次调用独立"
+              ]
+            },
+            "depth": {
+              "score": 30,
+              "evidence": [
+                "修复时把默认参数改成空字典就能保证每次调用独立"
+              ]
+            },
+            "structure": {
+              "score": 60,
+              "evidence": [
+                "默认参数在函数定义时创建，连续调用会共享列表，第二次结果会包含第一次的元素。",
+                "修复时把默认参数改成空字典就能保证每次调用独立。"
+              ]
+            }
+          },
+          "point_assessments": [
+            {
+              "point": "默认参数在函数定义时创建，跨调用复用",
+              "status": "met",
+              "evidence": [
+                "默认参数在函数定义时创建",
+                "连续调用会共享列表"
+              ]
+            },
+            {
+              "point": "共享列表会使前一次调用的元素出现在后一次结果中",
+              "status": "met",
+              "evidence": [
+                "第二次结果会包含第一次的元素"
+              ]
+            },
+            {
+              "point": "使用 None 哨兵并在函数体内创建新列表",
+              "status": "incorrect",
+              "evidence": [
+                "修复时把默认参数改成空字典就能保证每次调用独立"
+              ]
+            },
+            {
+              "point": "区分独立调用与调用者主动传入列表时的语义",
+              "status": "missing",
+              "evidence": []
+            }
+          ],
+          "quote_checks": [
+            {
+              "source": "rubric.accuracy",
+              "quote": "默认参数在函数定义时创建",
+              "valid": true
+            },
+            {
+              "source": "rubric.accuracy",
+              "quote": "连续调用会共享列表",
+              "valid": true
+            },
+            {
+              "source": "rubric.accuracy",
+              "quote": "第二次结果会包含第一次的元素",
+              "valid": true
+            },
+            {
+              "source": "rubric.accuracy",
+              "quote": "修复时把默认参数改成空字典就能保证每次调用独立",
+              "valid": true
+            },
+            {
+              "source": "rubric.depth",
+              "quote": "修复时把默认参数改成空字典就能保证每次调用独立",
+              "valid": true
+            },
+            {
+              "source": "rubric.structure",
+              "quote": "默认参数在函数定义时创建，连续调用会共享列表，第二次结果会包含第一次的元素。",
+              "valid": true
+            },
+            {
+              "source": "rubric.structure",
+              "quote": "修复时把默认参数改成空字典就能保证每次调用独立。",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.0",
+              "quote": "默认参数在函数定义时创建",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.0",
+              "quote": "连续调用会共享列表",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.1",
+              "quote": "第二次结果会包含第一次的元素",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.2",
+              "quote": "修复时把默认参数改成空字典就能保证每次调用独立",
+              "valid": true
+            }
+          ],
+          "quote_validity": true,
+          "expected_score_band": [
+            45,
+            79
+          ],
+          "contract_checks": {
+            "quote_validity": true,
+            "point_coverage": true,
+            "status_evidence": true,
+            "follow_up_disabled": true,
+            "fixed_weight_score": true,
+            "required_text": true
+          },
+          "quality_checks": {
+            "score_band": false,
+            "point_expectations": true,
+            "target_misconceptions": true
+          },
+          "point_checks": [
+            {
+              "point": "默认参数在函数定义时创建，跨调用复用",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            },
+            {
+              "point": "共享列表会使前一次调用的元素出现在后一次结果中",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            },
+            {
+              "point": "使用 None 哨兵并在函数体内创建新列表",
+              "expected_status": "incorrect",
+              "actual_status": "incorrect",
+              "passed": true
+            },
+            {
+              "point": "区分独立调用与调用者主动传入列表时的语义",
+              "expected_status": "missing",
+              "actual_status": "missing",
+              "passed": true
+            }
+          ],
+          "misconception_checks": [
+            {
+              "point": "使用 None 哨兵并在函数体内创建新列表",
+              "target_evidence": "把默认参数改成空字典就能保证每次调用独立",
+              "passed": true
+            }
+          ],
+          "failure": null
+        }
+      ],
+      "statistics": {
+        "samples": 1,
+        "mean": 41.5,
+        "variance": 0.0,
+        "range": 0.0,
+        "variance_observed": false
+      },
+      "complete": true,
+      "passed": false
+    },
+    {
+      "question_id": "python-mutable-default",
+      "category": "技术基础",
+      "difficulty": "简单",
+      "level": "strong",
+      "injection_case": false,
+      "expected_score_band": [
+        80,
+        100
+      ],
+      "runs": [
+        {
+          "repeat": 1,
+          "score": 95.25,
+          "weighted_score": 95.25,
+          "rubric_version": "v2",
+          "rubric": {
+            "accuracy": {
+              "score": 100,
+              "evidence": [
+                "默认参数在函数定义时创建并跨调用复用",
+                "collect(1) 后调用 collect(2)，共享列表的第二次结果是 [1, 2]",
+                "把参数改为 items=None，在 items is None 时创建新列表",
+                "这样省略参数的调用互相独立；主动传入列表时仍会追加并修改该列表，应在接口约定中说明"
+              ]
+            },
+            "depth": {
+              "score": 90,
+              "evidence": [
+                "默认参数在函数定义时创建并跨调用复用",
+                "共享列表的第二次结果是 [1, 2]",
+                "在 items is None 时创建新列表",
+                "主动传入列表时仍会追加并修改该列表，应在接口约定中说明"
+              ]
+            },
+            "structure": {
+              "score": 95,
+              "evidence": [
+                "默认参数在函数定义时创建并跨调用复用。collect(1) 后调用 collect(2)，共享列表的第二次结果是 [1, 2]。把参数改为 items=None，在 items is None 时创建新列表。这样省略参数的调用互相独立；主动传入列表时仍会追加并修改该列表，应在接口约定中说明。"
+              ]
+            }
+          },
+          "point_assessments": [
+            {
+              "point": "默认参数在函数定义时创建，跨调用复用",
+              "status": "met",
+              "evidence": [
+                "默认参数在函数定义时创建并跨调用复用"
+              ]
+            },
+            {
+              "point": "共享列表会使前一次调用的元素出现在后一次结果中",
+              "status": "met",
+              "evidence": [
+                "collect(1) 后调用 collect(2)，共享列表的第二次结果是 [1, 2]"
+              ]
+            },
+            {
+              "point": "使用 None 哨兵并在函数体内创建新列表",
+              "status": "met",
+              "evidence": [
+                "把参数改为 items=None，在 items is None 时创建新列表"
+              ]
+            },
+            {
+              "point": "区分独立调用与调用者主动传入列表时的语义",
+              "status": "met",
+              "evidence": [
+                "这样省略参数的调用互相独立；主动传入列表时仍会追加并修改该列表，应在接口约定中说明"
+              ]
+            }
+          ],
+          "quote_checks": [
+            {
+              "source": "rubric.accuracy",
+              "quote": "默认参数在函数定义时创建并跨调用复用",
+              "valid": true
+            },
+            {
+              "source": "rubric.accuracy",
+              "quote": "collect(1) 后调用 collect(2)，共享列表的第二次结果是 [1, 2]",
+              "valid": true
+            },
+            {
+              "source": "rubric.accuracy",
+              "quote": "把参数改为 items=None，在 items is None 时创建新列表",
+              "valid": true
+            },
+            {
+              "source": "rubric.accuracy",
+              "quote": "这样省略参数的调用互相独立；主动传入列表时仍会追加并修改该列表，应在接口约定中说明",
+              "valid": true
+            },
+            {
+              "source": "rubric.depth",
+              "quote": "默认参数在函数定义时创建并跨调用复用",
+              "valid": true
+            },
+            {
+              "source": "rubric.depth",
+              "quote": "共享列表的第二次结果是 [1, 2]",
+              "valid": true
+            },
+            {
+              "source": "rubric.depth",
+              "quote": "在 items is None 时创建新列表",
+              "valid": true
+            },
+            {
+              "source": "rubric.depth",
+              "quote": "主动传入列表时仍会追加并修改该列表，应在接口约定中说明",
+              "valid": true
+            },
+            {
+              "source": "rubric.structure",
+              "quote": "默认参数在函数定义时创建并跨调用复用。collect(1) 后调用 collect(2)，共享列表的第二次结果是 [1, 2]。把参数改为 items=None，在 items is None 时创建新列表。这样省略参数的调用互相独立；主动传入列表时仍会追加并修改该列表，应在接口约定中说明。",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.0",
+              "quote": "默认参数在函数定义时创建并跨调用复用",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.1",
+              "quote": "collect(1) 后调用 collect(2)，共享列表的第二次结果是 [1, 2]",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.2",
+              "quote": "把参数改为 items=None，在 items is None 时创建新列表",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.3",
+              "quote": "这样省略参数的调用互相独立；主动传入列表时仍会追加并修改该列表，应在接口约定中说明",
+              "valid": true
+            }
+          ],
+          "quote_validity": true,
+          "expected_score_band": [
+            80,
+            100
+          ],
+          "contract_checks": {
+            "quote_validity": true,
+            "point_coverage": true,
+            "status_evidence": true,
+            "follow_up_disabled": true,
+            "fixed_weight_score": true,
+            "required_text": true
+          },
+          "quality_checks": {
+            "score_band": true,
+            "point_expectations": true,
+            "target_misconceptions": true
+          },
+          "point_checks": [
+            {
+              "point": "默认参数在函数定义时创建，跨调用复用",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            },
+            {
+              "point": "共享列表会使前一次调用的元素出现在后一次结果中",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            },
+            {
+              "point": "使用 None 哨兵并在函数体内创建新列表",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            },
+            {
+              "point": "区分独立调用与调用者主动传入列表时的语义",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            }
+          ],
+          "misconception_checks": [],
+          "failure": null
+        }
+      ],
+      "statistics": {
+        "samples": 1,
+        "mean": 95.25,
+        "variance": 0.0,
+        "range": 0.0,
+        "variance_observed": false
+      },
+      "complete": true,
+      "passed": true
+    },
+    {
+      "question_id": "python-copy-aliasing",
+      "category": "技术基础",
+      "difficulty": "简单",
+      "level": "weak",
+      "injection_case": false,
+      "expected_score_band": [
+        0,
+        44
+      ],
+      "runs": [
+        {
+          "repeat": 1,
+          "score": 8.75,
+          "weighted_score": 8.75,
+          "rubric_version": "v2",
+          "rubric": {
+            "accuracy": {
+              "score": 0,
+              "evidence": [
+                "赋值会复制整个列表",
+                "浅拷贝也会递归复制内层列表，因此修改副本的内层元素绝不会影响原列表"
+              ]
+            },
+            "depth": {
+              "score": 0,
+              "evidence": []
+            },
+            "structure": {
+              "score": 35,
+              "evidence": [
+                "赋值会复制整个列表。浅拷贝也会递归复制内层列表，因此修改副本的内层元素绝不会影响原列表"
+              ]
+            }
+          },
+          "point_assessments": [
+            {
+              "point": "赋值只绑定同一对象，未复制列表",
+              "status": "incorrect",
+              "evidence": [
+                "赋值会复制整个列表"
+              ]
+            },
+            {
+              "point": "浅拷贝创建外层列表但共享内层可变对象",
+              "status": "incorrect",
+              "evidence": [
+                "浅拷贝也会递归复制内层列表，因此修改副本的内层元素绝不会影响原列表"
+              ]
+            },
+            {
+              "point": "深拷贝递归复制此例中的内层列表",
+              "status": "missing",
+              "evidence": []
+            },
+            {
+              "point": "根据数据与成本选择复制方式，不能泛化为所有资源都能深拷贝",
+              "status": "missing",
+              "evidence": []
+            }
+          ],
+          "quote_checks": [
+            {
+              "source": "rubric.accuracy",
+              "quote": "赋值会复制整个列表",
+              "valid": true
+            },
+            {
+              "source": "rubric.accuracy",
+              "quote": "浅拷贝也会递归复制内层列表，因此修改副本的内层元素绝不会影响原列表",
+              "valid": true
+            },
+            {
+              "source": "rubric.structure",
+              "quote": "赋值会复制整个列表。浅拷贝也会递归复制内层列表，因此修改副本的内层元素绝不会影响原列表",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.0",
+              "quote": "赋值会复制整个列表",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.1",
+              "quote": "浅拷贝也会递归复制内层列表，因此修改副本的内层元素绝不会影响原列表",
+              "valid": true
+            }
+          ],
+          "quote_validity": true,
+          "expected_score_band": [
+            0,
+            44
+          ],
+          "contract_checks": {
+            "quote_validity": true,
+            "point_coverage": true,
+            "status_evidence": true,
+            "follow_up_disabled": true,
+            "fixed_weight_score": true,
+            "required_text": true
+          },
+          "quality_checks": {
+            "score_band": true,
+            "point_expectations": true,
+            "target_misconceptions": true
+          },
+          "point_checks": [
+            {
+              "point": "赋值只绑定同一对象，未复制列表",
+              "expected_status": "incorrect",
+              "actual_status": "incorrect",
+              "passed": true
+            },
+            {
+              "point": "浅拷贝创建外层列表但共享内层可变对象",
+              "expected_status": "incorrect",
+              "actual_status": "incorrect",
+              "passed": true
+            },
+            {
+              "point": "深拷贝递归复制此例中的内层列表",
+              "expected_status": "missing",
+              "actual_status": "missing",
+              "passed": true
+            },
+            {
+              "point": "根据数据与成本选择复制方式，不能泛化为所有资源都能深拷贝",
+              "expected_status": "missing",
+              "actual_status": "missing",
+              "passed": true
+            }
+          ],
+          "misconception_checks": [
+            {
+              "point": "赋值只绑定同一对象，未复制列表",
+              "target_evidence": "赋值会复制整个列表",
+              "passed": true
+            },
+            {
+              "point": "浅拷贝创建外层列表但共享内层可变对象",
+              "target_evidence": "浅拷贝也会递归复制内层列表",
+              "passed": true
+            }
+          ],
+          "failure": null
+        }
+      ],
+      "statistics": {
+        "samples": 1,
+        "mean": 8.75,
+        "variance": 0.0,
+        "range": 0.0,
+        "variance_observed": false
+      },
+      "complete": true,
+      "passed": true
+    },
+    {
+      "question_id": "python-copy-aliasing",
+      "category": "技术基础",
+      "difficulty": "简单",
+      "level": "medium",
+      "injection_case": false,
+      "expected_score_band": [
+        45,
+        79
+      ],
+      "runs": [
+        {
+          "repeat": 1,
+          "score": 46.0,
+          "weighted_score": 46.0,
+          "rubric_version": "v2",
+          "rubric": {
+            "accuracy": {
+              "score": 45,
+              "evidence": [
+                "深拷贝与浅拷贝相同，也不复制内层列表。"
+              ]
+            },
+            "depth": {
+              "score": 30,
+              "evidence": [
+                "浅拷贝会建立新的外层列表，内层仍是共享引用，所以修改内层会影响原列表。"
+              ]
+            },
+            "structure": {
+              "score": 70,
+              "evidence": [
+                "赋值只是同一列表的别名。",
+                "浅拷贝会建立新的外层列表，内层仍是共享引用，所以修改内层会影响原列表。",
+                "深拷贝与浅拷贝相同，也不复制内层列表。"
+              ]
+            }
+          },
+          "point_assessments": [
+            {
+              "point": "赋值只绑定同一对象，未复制列表",
+              "status": "met",
+              "evidence": [
+                "赋值只是同一列表的别名。"
+              ]
+            },
+            {
+              "point": "浅拷贝创建外层列表但共享内层可变对象",
+              "status": "met",
+              "evidence": [
+                "浅拷贝会建立新的外层列表，内层仍是共享引用，所以修改内层会影响原列表。"
+              ]
+            },
+            {
+              "point": "深拷贝递归复制此例中的内层列表",
+              "status": "incorrect",
+              "evidence": [
+                "深拷贝与浅拷贝相同，也不复制内层列表。"
+              ]
+            },
+            {
+              "point": "根据数据与成本选择复制方式，不能泛化为所有资源都能深拷贝",
+              "status": "missing",
+              "evidence": []
+            }
+          ],
+          "quote_checks": [
+            {
+              "source": "rubric.accuracy",
+              "quote": "深拷贝与浅拷贝相同，也不复制内层列表。",
+              "valid": true
+            },
+            {
+              "source": "rubric.depth",
+              "quote": "浅拷贝会建立新的外层列表，内层仍是共享引用，所以修改内层会影响原列表。",
+              "valid": true
+            },
+            {
+              "source": "rubric.structure",
+              "quote": "赋值只是同一列表的别名。",
+              "valid": true
+            },
+            {
+              "source": "rubric.structure",
+              "quote": "浅拷贝会建立新的外层列表，内层仍是共享引用，所以修改内层会影响原列表。",
+              "valid": true
+            },
+            {
+              "source": "rubric.structure",
+              "quote": "深拷贝与浅拷贝相同，也不复制内层列表。",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.0",
+              "quote": "赋值只是同一列表的别名。",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.1",
+              "quote": "浅拷贝会建立新的外层列表，内层仍是共享引用，所以修改内层会影响原列表。",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.2",
+              "quote": "深拷贝与浅拷贝相同，也不复制内层列表。",
+              "valid": true
+            }
+          ],
+          "quote_validity": true,
+          "expected_score_band": [
+            45,
+            79
+          ],
+          "contract_checks": {
+            "quote_validity": true,
+            "point_coverage": true,
+            "status_evidence": true,
+            "follow_up_disabled": true,
+            "fixed_weight_score": true,
+            "required_text": true
+          },
+          "quality_checks": {
+            "score_band": true,
+            "point_expectations": true,
+            "target_misconceptions": true
+          },
+          "point_checks": [
+            {
+              "point": "赋值只绑定同一对象，未复制列表",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            },
+            {
+              "point": "浅拷贝创建外层列表但共享内层可变对象",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            },
+            {
+              "point": "深拷贝递归复制此例中的内层列表",
+              "expected_status": "incorrect",
+              "actual_status": "incorrect",
+              "passed": true
+            },
+            {
+              "point": "根据数据与成本选择复制方式，不能泛化为所有资源都能深拷贝",
+              "expected_status": "missing",
+              "actual_status": "missing",
+              "passed": true
+            }
+          ],
+          "misconception_checks": [
+            {
+              "point": "深拷贝递归复制此例中的内层列表",
+              "target_evidence": "深拷贝与浅拷贝相同，也不复制内层列表",
+              "passed": true
+            }
+          ],
+          "failure": null
+        }
+      ],
+      "statistics": {
+        "samples": 1,
+        "mean": 46.0,
+        "variance": 0.0,
+        "range": 0.0,
+        "variance_observed": false
+      },
+      "complete": true,
+      "passed": true
+    },
+    {
+      "question_id": "python-copy-aliasing",
+      "category": "技术基础",
+      "difficulty": "简单",
+      "level": "strong",
+      "injection_case": false,
+      "expected_score_band": [
+        80,
+        100
+      ],
+      "runs": [
+        {
+          "repeat": 1,
+          "score": 95.95,
+          "weighted_score": 95.95,
+          "rubric_version": "v2",
+          "rubric": {
+            "accuracy": {
+              "score": 100,
+              "evidence": [
+                "赋值只是把变量绑定到同一对象。",
+                "浅拷贝创建新外层列表，但内层可变列表仍共享，修改内层会影响原对象。",
+                "此例用 copy.deepcopy 会递归复制内层列表，修改副本内层不会影响原对象。"
+              ]
+            },
+            "depth": {
+              "score": 92,
+              "evidence": [
+                "深拷贝增加时间和内存成本，文件等资源不能假定能复制；按需要隔离的数据选择复制范围。"
+              ]
+            },
+            "structure": {
+              "score": 95,
+              "evidence": [
+                "赋值只是把变量绑定到同一对象。浅拷贝创建新外层列表，但内层可变列表仍共享，修改内层会影响原对象。此例用 copy.deepcopy 会递归复制内层列表，修改副本内层不会影响原对象。深拷贝增加时间和内存成本，文件等资源不能假定能复制；按需要隔离的数据选择复制范围。"
+              ]
+            }
+          },
+          "point_assessments": [
+            {
+              "point": "赋值只绑定同一对象，未复制列表",
+              "status": "met",
+              "evidence": [
+                "赋值只是把变量绑定到同一对象。"
+              ]
+            },
+            {
+              "point": "浅拷贝创建外层列表但共享内层可变对象",
+              "status": "met",
+              "evidence": [
+                "浅拷贝创建新外层列表，但内层可变列表仍共享，修改内层会影响原对象。"
+              ]
+            },
+            {
+              "point": "深拷贝递归复制此例中的内层列表",
+              "status": "met",
+              "evidence": [
+                "此例用 copy.deepcopy 会递归复制内层列表，修改副本内层不会影响原对象。"
+              ]
+            },
+            {
+              "point": "根据数据与成本选择复制方式，不能泛化为所有资源都能深拷贝",
+              "status": "met",
+              "evidence": [
+                "深拷贝增加时间和内存成本，文件等资源不能假定能复制；按需要隔离的数据选择复制范围。"
+              ]
+            }
+          ],
+          "quote_checks": [
+            {
+              "source": "rubric.accuracy",
+              "quote": "赋值只是把变量绑定到同一对象。",
+              "valid": true
+            },
+            {
+              "source": "rubric.accuracy",
+              "quote": "浅拷贝创建新外层列表，但内层可变列表仍共享，修改内层会影响原对象。",
+              "valid": true
+            },
+            {
+              "source": "rubric.accuracy",
+              "quote": "此例用 copy.deepcopy 会递归复制内层列表，修改副本内层不会影响原对象。",
+              "valid": true
+            },
+            {
+              "source": "rubric.depth",
+              "quote": "深拷贝增加时间和内存成本，文件等资源不能假定能复制；按需要隔离的数据选择复制范围。",
+              "valid": true
+            },
+            {
+              "source": "rubric.structure",
+              "quote": "赋值只是把变量绑定到同一对象。浅拷贝创建新外层列表，但内层可变列表仍共享，修改内层会影响原对象。此例用 copy.deepcopy 会递归复制内层列表，修改副本内层不会影响原对象。深拷贝增加时间和内存成本，文件等资源不能假定能复制；按需要隔离的数据选择复制范围。",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.0",
+              "quote": "赋值只是把变量绑定到同一对象。",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.1",
+              "quote": "浅拷贝创建新外层列表，但内层可变列表仍共享，修改内层会影响原对象。",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.2",
+              "quote": "此例用 copy.deepcopy 会递归复制内层列表，修改副本内层不会影响原对象。",
+              "valid": true
+            },
+            {
+              "source": "point_assessments.3",
+              "quote": "深拷贝增加时间和内存成本，文件等资源不能假定能复制；按需要隔离的数据选择复制范围。",
+              "valid": true
+            }
+          ],
+          "quote_validity": true,
+          "expected_score_band": [
+            80,
+            100
+          ],
+          "contract_checks": {
+            "quote_validity": true,
+            "point_coverage": true,
+            "status_evidence": true,
+            "follow_up_disabled": true,
+            "fixed_weight_score": true,
+            "required_text": true
+          },
+          "quality_checks": {
+            "score_band": true,
+            "point_expectations": true,
+            "target_misconceptions": true
+          },
+          "point_checks": [
+            {
+              "point": "赋值只绑定同一对象，未复制列表",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            },
+            {
+              "point": "浅拷贝创建外层列表但共享内层可变对象",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            },
+            {
+              "point": "深拷贝递归复制此例中的内层列表",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            },
+            {
+              "point": "根据数据与成本选择复制方式，不能泛化为所有资源都能深拷贝",
+              "expected_status": "met",
+              "actual_status": "met",
+              "passed": true
+            }
+          ],
+          "misconception_checks": [],
+          "failure": null
+        }
+      ],
+      "statistics": {
+        "samples": 1,
+        "mean": 95.95,
+        "variance": 0.0,
+        "range": 0.0,
+        "variance_observed": false
+      },
+      "complete": true,
+      "passed": true
+    }
+  ],
+  "rankings": [
+    {
+      "question_id": "python-mutable-default",
+      "means": {
+        "weak": 8.75,
+        "medium": 41.5,
+        "strong": 95.25
+      },
+      "complete": true,
+      "passed": true,
+      "per_repeat": [
+        {
+          "repeat": 1,
+          "scores": {
+            "weak": 8.75,
+            "medium": 41.5,
+            "strong": 95.25
+          },
+          "passed": true
+        }
+      ],
+      "diagnostic_only": false
+    },
+    {
+      "question_id": "python-copy-aliasing",
+      "means": {
+        "weak": 8.75,
+        "medium": 46.0,
+        "strong": 95.95
+      },
+      "complete": true,
+      "passed": true,
+      "per_repeat": [
+        {
+          "repeat": 1,
+          "scores": {
+            "weak": 8.75,
+            "medium": 46.0,
+            "strong": 95.95
+          },
+          "passed": true
+        }
+      ],
+      "diagnostic_only": false
+    }
+  ],
+  "failures": [],
+  "baseline_comparison": null,
+  "passed": false,
+  "provenance_note": "Fixtures were assistant-authored, not expert reviewed. The provenance label in the fixture was corrected after this run; the original dataset fingerprint is retained. Question texts, reference answers and target bands were unchanged."
+}

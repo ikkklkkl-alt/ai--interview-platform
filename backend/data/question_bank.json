@@ -1,0 +1,400 @@
+[
+  {
+    "direction_code": "backend",
+    "category": "技术基础",
+    "difficulty": "中等",
+    "question": "MySQL 的 InnoDB 存储引擎中，聚簇索引与二级索引的区别是什么？为什么建议主键使用自增 ID？",
+    "reference_answer": "聚簇索引叶子节点存整行数据，二级索引叶子节点存主键值，需要回表。自增主键保证插入顺序与页分裂优化，减少随机 IO，避免页分裂带来的性能抖动。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "backend",
+    "category": "技术基础",
+    "difficulty": "中等",
+    "question": "Redis 的缓存穿透、缓存击穿、缓存雪崩分别指什么？各自有哪些应对方案？",
+    "reference_answer": "穿透：查询不存在的数据，可用布隆过滤器或缓存空值；击穿：热点 key 过期瞬间大量请求打到 DB，可用互斥锁或逻辑过期；雪崩：大量 key 同时过期或 Redis 宕机，可加随机过期时间、多级缓存、限流降级。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "backend",
+    "category": "项目深挖",
+    "difficulty": "困难",
+    "question": "请介绍你参与过的并发量最高的服务，说明你在其中负责的模块，以及你做过的最有价值的一次性能优化。",
+    "reference_answer": "考察候选人是否真正深入过项目：应包含量级数据（QPS/RT）、瓶颈定位方法（压测、profiling、慢查询）、优化手段（缓存、异步化、批量、连接池）与量化收益。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "backend",
+    "category": "算法逻辑",
+    "difficulty": "中等",
+    "question": "如何设计一个高性能的 URL 短链服务？请说明哈希方案与发号器方案的取舍。",
+    "reference_answer": "哈希方案需处理冲突（重哈希或布隆过滤器判重）；发号器方案用分布式 ID（雪花算法）转 62 进制，无冲突但需维护映射表。核心考点：ID 生成、存储设计、缓存热点与跳转延迟。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "backend",
+    "category": "系统设计",
+    "difficulty": "困难",
+    "question": "设计一个支持千万级 DAU 的消息推送系统，请说明架构分层、消息可靠性与限流的实现思路。",
+    "reference_answer": "分层：接入层（长连接网关）、路由层、存储层（消息队列）、推送通道（厂商通道+自建）。可靠性靠 ACK 重试、幂等去重、消息持久化；限流靠令牌桶/漏桶、用户维度频控与分级降级。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "backend",
+    "category": "行为面试",
+    "difficulty": "简单",
+    "question": "请分享一次你与同事在技术方案上产生分歧的经历，最终如何解决？",
+    "reference_answer": "STAR 法则：说明分歧背景、双方观点、如何用数据或原型验证、最终决策与结果，体现沟通能力与对事不对人的态度。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "backend",
+    "category": "场景实战",
+    "difficulty": "困难",
+    "question": "线上服务突然出现大量 5xx 且数据库连接池被打满，你作为值班同学如何快速定位与止损？",
+    "reference_answer": "先止损（限流、熔断、切流、扩容）再定位：查看监控与日志、分析慢 SQL 与锁等待、检查上游流量变化；复盘根因（SQL 缺失索引、连接泄漏、缓存失效）并落地改进。",
+    "source": "builtin"
+  },
+
+  {
+    "direction_code": "frontend",
+    "category": "技术基础",
+    "difficulty": "中等",
+    "question": "Vue 3 的响应式系统相比 Vue 2 有哪些改进？Proxy 相比 defineProperty 的优势是什么？",
+    "reference_answer": "Vue 3 用 Proxy 代理整个对象：可监听新增/删除属性、数组索引与 length 变化，无需 $set；配合 Reflect 实现依赖收集；同时支持 Map/Set 等类型，性能与心智负担均优于 Vue 2。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "frontend",
+    "category": "技术基础",
+    "difficulty": "简单",
+    "question": "浏览器从输入 URL 到页面渲染完成经历了哪些关键步骤？",
+    "reference_answer": "DNS 解析 → TCP/TLS 握手 → HTTP 请求 → 响应解析 → DOM/CSSOM 构建 → 布局 → 绘制 → 合成。可延伸谈缓存策略与性能优化点。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "frontend",
+    "category": "项目深挖",
+    "difficulty": "困难",
+    "question": "你负责过的前端项目中，首屏加载时间过长，你是如何定位并优化的？请给出量化结果。",
+    "reference_answer": "先测量（Lighthouse/性能面板）再优化：路由懒加载、依赖按需引入、图片懒加载与压缩、CDN、SSR/预渲染、HTTP 缓存与 gzip/brotli；用数据对比优化前后 LCP/FCP。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "frontend",
+    "category": "算法逻辑",
+    "difficulty": "中等",
+    "question": "什么是虚拟 DOM？请说明其 diff 算法的时间复杂度与 Vue/React 各自的优化策略。",
+    "reference_answer": "虚拟 DOM 是 UI 的 JS 对象描述，diff 将 O(n³) 树比较优化为 O(n) 的启发式比较；React 用 fiber 可中断调度，Vue 3 用编译期静态标记（patchFlag）跳过静态节点，减少运行时 diff。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "frontend",
+    "category": "系统设计",
+    "difficulty": "困难",
+    "question": "如何设计一个支持多人实时协作的在线文档前端？请说明数据同步与冲突处理思路。",
+    "reference_answer": "CRDT 或 OT 算法保证最终一致；前端本地先行、异步同步；富文本用 CRDT 数据模型；配合心跳、断线重连与版本合并策略；性能上做增量渲染与光标合并。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "frontend",
+    "category": "行为面试",
+    "difficulty": "简单",
+    "question": "描述一次你主动推动前端工程化改进的经历，最终带来了什么收益？",
+    "reference_answer": "考察主动性：如统一 ESLint/Prettier、CI 集成、构建提速、监控体系；说明动机、方案、落地阻力与量化收益（构建时间、缺陷率）。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "frontend",
+    "category": "场景实战",
+    "difficulty": "中等",
+    "question": "用户反馈页面在低端手机上滚动卡顿，你会如何排查与优化？",
+    "reference_answer": "用 Performance 面板定位长任务；检查重排重绘（避免布局抖动）、事件监听滥用（防抖节流、事件委托）、大量 DOM 操作（虚拟列表）、GPU 加速与合成层优化。",
+    "source": "builtin"
+  },
+
+  {
+    "direction_code": "algorithm",
+    "category": "技术基础",
+    "difficulty": "中等",
+    "question": "什么是过拟合？在深度学习模型训练中有哪些常用的缓解手段？",
+    "reference_answer": "过拟合指模型在训练集表现好、泛化差。缓解：更多数据与数据增强、正则化（L1/L2、Dropout、Early Stopping）、简化模型、集成学习、交叉验证调参。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "algorithm",
+    "category": "技术基础",
+    "difficulty": "困难",
+    "question": "Transformer 中为什么需要位置编码？常见的位置编码方式有哪些？",
+    "reference_answer": "自注意力本身对位置不敏感，需要注入位置信息。方式：正弦/余弦绝对位置编码、可学习位置编码、RoPE 旋转位置编码、ALiBi 相对位置编码等，各有外推能力差异。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "algorithm",
+    "category": "项目深挖",
+    "difficulty": "困难",
+    "question": "请介绍一个你完整负责的模型落地项目，说明从数据到上线的关键决策与最终效果指标。",
+    "reference_answer": "考察全链路能力：数据质量与标注、特征工程、模型选型与训练、离线评估、A/B 实验、在线推理与监控；要求给出业务指标（如 CTR、转化率）提升。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "algorithm",
+    "category": "算法逻辑",
+    "difficulty": "中等",
+    "question": "逻辑回归的损失函数为什么用交叉熵而不是均方误差？",
+    "reference_answer": "交叉熵对概率输出梯度形式为 (p-y)，不会出现 MSE 在 sigmoid 饱和区梯度消失的问题；交叉熵是凸函数，优化更稳定，且与最大似然估计等价。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "algorithm",
+    "category": "系统设计",
+    "difficulty": "困难",
+    "question": "设计一个支持百万日活的推荐系统召回-排序架构，说明各层职责与特征实时性方案。",
+    "reference_answer": "召回层（多路召回：协同过滤、向量召回、热门兜底）→ 粗排 → 精排（特征工程+模型）→ 重排（多样性、业务规则）；特征实时性靠流式计算与在线特征存储（Redis/参数服务器）。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "algorithm",
+    "category": "行为面试",
+    "difficulty": "简单",
+    "question": "模型线上效果未达预期时，你如何与业务方沟通并推动解决？",
+    "reference_answer": "考察协作与结果导向：定位问题（数据、特征、评估口径）、用数据说话、给出改进路线图与预期、及时同步进展，避免技术视角与业务目标脱节。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "algorithm",
+    "category": "场景实战",
+    "difficulty": "中等",
+    "question": "线上模型推理延迟突然升高，你会如何排查？",
+    "reference_answer": "分层排查：流量是否突增、推理服务资源（CPU/GPU 利用率、队列积压）、模型版本是否变更、输入分布漂移导致 batch 效率下降、依赖服务（特征存储）抖动；用监控与压测定位。",
+    "source": "builtin"
+  },
+
+  {
+    "direction_code": "data",
+    "category": "技术基础",
+    "difficulty": "简单",
+    "question": "SQL 中 WHERE 与 HAVING 的区别是什么？请各举一个适用场景。",
+    "reference_answer": "WHERE 在分组前过滤行，不能使用聚合函数；HAVING 在分组后过滤组，可配合聚合函数（如筛选 SUM(amount)>1000 的用户组）。执行顺序：FROM→WHERE→GROUP BY→HAVING→SELECT。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "data",
+    "category": "技术基础",
+    "difficulty": "中等",
+    "question": "如何向非技术同事解释 P 值、置信区间与显著性？",
+    "reference_answer": "P 值是原假设成立时观察到当前结果的概率，越小越说明差异不像随机波动；置信区间是参数真值的可能范围，区间不含 0/1 通常意味着显著；要强调显著性不等于业务重要性，需结合效应量。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "data",
+    "category": "项目深挖",
+    "difficulty": "困难",
+    "question": "请介绍一个你通过数据分析推动业务决策的完整案例：问题、分析框架、结论与落地效果。",
+    "reference_answer": "考察分析闭环：明确业务问题与假设、指标体系设计、拆解分析（漏斗、留存、归因）、验证结论（A/B 实验）、推动落地与复盘效果，要求有量化收益。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "data",
+    "category": "算法逻辑",
+    "difficulty": "中等",
+    "question": "如何分析用户留存下降？请给出你的分析框架。",
+    "reference_answer": "先拆维度（渠道、版本、新老用户、地区）定位下降群体，再分生命周期漏斗（激活→次日→7日→30日）与行为分析（核心功能使用频次），结合外部事件与实验变更归因。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "data",
+    "category": "系统设计",
+    "difficulty": "困难",
+    "question": "设计一套面向业务方的实时数据看板，请说明数据链路与关键指标的口径治理。",
+    "reference_answer": "链路：埋点/业务库 → 消息队列 → 实时计算（Flink）→ OLAP（ClickHouse/Doris）→ BI 展示；口径治理靠指标字典、统一维度建模、血缘管理与变更评审，避免同名不同义。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "data",
+    "category": "行为面试",
+    "difficulty": "简单",
+    "question": "当业务方需求不明确，只想要'一份分析'时，你如何沟通确认真实目标？",
+    "reference_answer": "先理解业务背景与决策场景，用假设清单收敛问题；明确交付物、时间与口径；过程中保持阶段性同步，避免闭门造车。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "data",
+    "category": "场景实战",
+    "difficulty": "中等",
+    "question": "某核心指标当天异常下跌 20%，你作为数据分析师如何快速定位原因？",
+    "reference_answer": "先确认数据是否真实（埋点、口径、任务延迟），再按维度拆解（渠道/地区/端/人群）与时间对比，检查近期变更（发版、活动、策略），快速产出初步结论并持续验证。",
+    "source": "builtin"
+  },
+
+  {
+    "direction_code": "product",
+    "category": "技术基础",
+    "difficulty": "简单",
+    "question": "请解释 AARRR 模型，并说明每个环节的一个关键指标。",
+    "reference_answer": "获取（新增用户数/CAC）、激活（新用户激活率）、留存（次日/7日留存）、收入（ARPU/LTV）、传播（K 因子/分享率）；强调留存是产品价值的核心验证。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "product",
+    "category": "技术基础",
+    "difficulty": "中等",
+    "question": "什么是 MVP？如何判断一个 MVP 是否验证了核心假设？",
+    "reference_answer": "MVP 是用最小成本验证核心价值假设的产品版本；判断标准是预设的成功指标（北极星指标代理）是否达成，而非功能多少；要避免把 MVP 做成残缺版。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "product",
+    "category": "项目深挖",
+    "difficulty": "困难",
+    "question": "请介绍一个你从 0 到 1 负责的产品项目，说明需求洞察、方案设计、数据表现与复盘。",
+    "reference_answer": "考察完整产品闭环：用户调研与需求洞察、优先级排序、方案与原型、跨团队推进、上线后数据验证（核心指标）、复盘迭代；强调「用户-场景-价值」链条。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "product",
+    "category": "算法逻辑",
+    "difficulty": "中等",
+    "question": "如何确定一个功能的优先级？请给出你的排序方法并举例。",
+    "reference_answer": "常用 RICE 模型（Reach 触达、Impact 影响、Confidence 置信度、Effort 成本）或 ICE 模型；结合战略对齐度与资源约束；举例说明如何平衡高价值高成本与低价值低成本需求。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "product",
+    "category": "系统设计",
+    "difficulty": "困难",
+    "question": "为外卖平台设计一套会员体系，请说明目标、权益设计、成本测算与风险控制。",
+    "reference_answer": "目标（频次/客单价/留存）；权益分层（红包、免配送费、专属客服）；成本测算（补贴率、边际成本）；风控（黑产刷单、逆向选择）；配合数据验证与迭代节奏。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "product",
+    "category": "行为面试",
+    "difficulty": "简单",
+    "question": "开发说排期来不及，需要砍需求，你如何沟通处理？",
+    "reference_answer": "回到目标：区分刚需与锦上添花，用优先级模型砍低价值需求；或分阶段交付（先核心后增强）；保持对事不对人，共同对目标负责。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "product",
+    "category": "场景实战",
+    "difficulty": "中等",
+    "question": "老板要求两周内上线一个你认为不成熟的功能，你会怎么做？",
+    "reference_answer": "不盲目执行也不硬顶：快速做用户调研与数据分析支撑判断，给出风险与替代方案（MVP 灰度、小流量实验），用证据影响决策；若仍要上线，做好风险预案与数据监控。",
+    "source": "builtin"
+  },
+
+  {
+    "direction_code": "test",
+    "category": "技术基础",
+    "difficulty": "中等",
+    "question": "接口自动化测试框架的核心组件有哪些？你如何设计用例与数据解耦？",
+    "reference_answer": "组件：请求封装、断言引擎、数据驱动（YAML/Excel/DB）、报告、CI 集成；用例与数据解耦用数据驱动模式，参数化隔离环境差异，公共前置用 fixture。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "test",
+    "category": "技术基础",
+    "difficulty": "简单",
+    "question": "黑盒测试与白盒测试的区别？各举两个典型方法。",
+    "reference_answer": "黑盒不关注内部实现：等价类划分、边界值分析、因果图；白盒基于代码结构：语句覆盖、判定覆盖、路径覆盖；实践中常结合使用，如代码覆盖率指导黑盒用例补充。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "test",
+    "category": "项目深挖",
+    "difficulty": "困难",
+    "question": "请介绍你搭建或深度参与的自动化测试体系，说明覆盖率与提效数据。",
+    "reference_answer": "考察体系化能力：分层测试策略（单测/接口/UI 占比）、环境与数据管理、用例稳定性治理（重试、隔离）、CI 流水线集成、覆盖率与缺陷拦截率数据、研发提效量化。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "test",
+    "category": "算法逻辑",
+    "difficulty": "中等",
+    "question": "如何设计测试用例才能用最少的用例覆盖最多的条件组合？（请谈正交实验/组合测试）",
+    "reference_answer": "正交表/成对组合（Pairwise）测试：两两参数组合覆盖即可发现多数缺陷；工具如 PICT；平衡覆盖率与成本，优先覆盖高风险参数组合。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "test",
+    "category": "系统设计",
+    "difficulty": "困难",
+    "question": "设计一套支持万人并发的全链路压测平台，请说明压测数据隔离与流量染色方案。",
+    "reference_answer": "压测流量染色（透传标识）、影子库/影子表隔离数据、Mock 外部依赖；施压机集群与压力模型（流量录制回放）；监控与熔断保护生产；报告聚合与瓶颈定位。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "test",
+    "category": "行为面试",
+    "difficulty": "简单",
+    "question": "线上出现漏测导致的重大缺陷，你如何复盘并推动改进？",
+    "reference_answer": "先止血后复盘：根因分析（需求理解、用例缺失、环境差异）、补充回归用例与监控告警、推动流程改进（评审、灰度、checklist），复盘对事不对人。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "test",
+    "category": "场景实战",
+    "difficulty": "中等",
+    "question": "一个没有接口文档的老系统需要做接口测试，你如何快速开展？",
+    "reference_answer": "抓包分析（Charles/Fiddler）、代码走查、数据库表结构反推参数；与开发共建接口契约；先冒烟核心链路，再逐步扩展用例；沉淀出文档回馈团队。",
+    "source": "builtin"
+  },
+
+  {
+    "direction_code": "devops",
+    "category": "技术基础",
+    "difficulty": "中等",
+    "question": "Kubernetes 中 Deployment 的滚动更新策略与金丝雀发布的区别与适用场景？",
+    "reference_answer": "滚动更新逐批替换实例，风险批次化；金丝雀发布先放小流量到新版本，观察指标后逐步放大，适合高风险变更；K8s 可用 Deployment 配合 Service/Ingress 权重实现。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "devops",
+    "category": "技术基础",
+    "difficulty": "中等",
+    "question": "Docker 镜像如何优化体积？请给出至少三种手段。",
+    "reference_answer": "多阶段构建、选择精简基础镜像（alpine/distroless）、合并 RUN 层减少层数、清理构建缓存与无用文件、.dockerignore 排除无关文件；注意安全性与可维护性平衡。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "devops",
+    "category": "项目深挖",
+    "difficulty": "困难",
+    "question": "请介绍你主导的一次线上稳定性事故处理，说明定位过程与后续改进措施。",
+    "reference_answer": "考察 SRE 能力：监控告警发现、快速止损（回滚/切流/限流）、根因定位（指标/日志/链路追踪）、复盘与改进（容量规划、混沌演练、预案建设），强调避免再次发生。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "devops",
+    "category": "算法逻辑",
+    "difficulty": "中等",
+    "question": "如何设计一套容量规划模型，评估集群当前资源还能支撑多少流量增长？",
+    "reference_answer": "基于压测建立资源-流量关系模型（CPU/内存/连接数随 QPS 变化）、留出安全水位（如 CPU 60%）、考虑单点瓶颈与故障域；定期压测校准模型。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "devops",
+    "category": "系统设计",
+    "difficulty": "困难",
+    "question": "设计一套公司级 CI/CD 平台，请说明流水线架构、构建提速与权限安全设计。",
+    "reference_answer": "架构：代码事件触发 → 构建集群（弹性调度）→ 制品仓库 → 部署编排（多环境、灰度、回滚）；提速靠缓存（依赖、镜像分层）、并行、增量构建；安全靠 RBAC、密钥托管、制品签名与审计。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "devops",
+    "category": "行为面试",
+    "difficulty": "简单",
+    "question": "研发同学频繁绕过流程直接在生产操作，你如何推动规范化？",
+    "reference_answer": "先理解诉求（流程太慢？权限不合理？），用工具化降低合规成本（自助平台、审批自动化）、明确红线与例外机制、用事故复盘让团队认同规范价值。",
+    "source": "builtin"
+  },
+  {
+    "direction_code": "devops",
+    "category": "场景实战",
+    "difficulty": "困难",
+    "question": "凌晨收到告警：K8s 集群节点 NotReady，多个业务 Pod 被驱逐，你如何处理？",
+    "reference_answer": "先止损（Pod 疏散/扩容新节点、切流降级），再定位：kubelet 状态、节点资源（磁盘/内存压力）、网络分区、控制面组件；恢复后核查数据一致性并输出复盘。",
+    "source": "builtin"
+  }
+]

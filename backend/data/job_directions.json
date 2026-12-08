@@ -1,0 +1,58 @@
+[
+  {
+    "code": "backend",
+    "name": "后端开发工程师",
+    "description": "负责服务端架构与业务系统研发，关注高并发、分布式与数据一致性",
+    "keywords": ["Java", "Go", "Python", "Spring", "MySQL", "Redis", "Kafka", "微服务", "分布式", "高并发"],
+    "enabled": true,
+    "sort_order": 1
+  },
+  {
+    "code": "frontend",
+    "name": "前端开发工程师",
+    "description": "负责 Web 前端研发与体验优化，关注工程化、性能与交互质量",
+    "keywords": ["Vue", "React", "JavaScript", "TypeScript", "Node.js", "Vite", "Webpack", "CSS", "性能优化"],
+    "enabled": true,
+    "sort_order": 2
+  },
+  {
+    "code": "algorithm",
+    "name": "算法工程师",
+    "description": "负责机器学习/深度学习模型研发与落地，关注特征、训练与推理全链路",
+    "keywords": ["机器学习", "深度学习", "PyTorch", "TensorFlow", "NLP", "推荐系统", "数据挖掘"],
+    "enabled": true,
+    "sort_order": 3
+  },
+  {
+    "code": "data",
+    "name": "数据分析师",
+    "description": "负责数据指标体系、业务分析与洞察，驱动产品与运营决策",
+    "keywords": ["SQL", "Python", "pandas", "统计学", "数据可视化", "数据仓库", "指标体系", "用户增长"],
+    "enabled": true,
+    "sort_order": 4
+  },
+  {
+    "code": "product",
+    "name": "产品经理",
+    "description": "负责需求分析、产品规划与落地，平衡用户价值与商业价值",
+    "keywords": ["需求分析", "用户研究", "原型设计", "数据分析", "项目管理", "商业化", "用户增长"],
+    "enabled": true,
+    "sort_order": 5
+  },
+  {
+    "code": "test",
+    "name": "测试开发工程师",
+    "description": "负责自动化测试体系与质量保障，关注 CI/CD 与效能提升",
+    "keywords": ["自动化测试", "接口测试", "性能测试", "CI/CD", "测试框架", "质量保障"],
+    "enabled": true,
+    "sort_order": 6
+  },
+  {
+    "code": "devops",
+    "name": "运维开发工程师",
+    "description": "负责云原生基础设施与稳定性建设，关注容器、监控与 SRE 实践",
+    "keywords": ["Linux", "Docker", "Kubernetes", "CI/CD", "监控告警", "云原生", "SRE", "Nginx"],
+    "enabled": true,
+    "sort_order": 7
+  }
+]

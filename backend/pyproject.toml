@@ -1,0 +1,43 @@
+[project]
+name = "ai-interview-backend"
+version = "1.0.0"
+description = "AI 模拟面试平台后端服务（FastAPI + SQLAlchemy + pgvector + Redis + Celery + LangChain + DeepSeek + DashScope）"
+readme = "../README.md"
+requires-python = ">=3.9"
+dependencies = [
+    # ===== Web 框架 =====
+    "fastapi>=0.111,<0.116",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+
+    # ===== 数据库 =====
+    "sqlalchemy[asyncio]>=2.0.30,<2.1",
+    "asyncpg>=0.29",
+    "alembic>=1.13",
+    "pgvector>=0.3",
+
+    # ===== 缓存与任务队列 =====
+    "redis>=5.0",
+    "celery[redis]>=5.4,<6",
+
+    # ===== 配置与安全 =====
+    "pydantic>=2.7,<3",
+    "pydantic-settings>=2.2",
+    "email-validator>=2.1",
+    "PyJWT>=2.8",
+    "bcrypt>=4.1",
+
+    # ===== 简历文件解析 =====
+    "pypdf>=4.2",
+    "python-docx>=1.1",
+
+    # ===== AI / RAG / Agent =====
+    "langchain>=0.3,<0.4",
+    "langchain-openai>=0.2,<0.4",
+    "langchain-text-splitters>=0.3,<0.4",
+    "dashscope>=1.20",
+]
+
+[tool.uv]
+# 本项目作为"脚本式"后端（以 cwd 上的 app 包运行），不作为可安装的 Python 包发布
+package = false
